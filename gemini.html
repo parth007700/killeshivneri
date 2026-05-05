@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>साप्ताहिक किल्ले शिवनेरी | Saptahik Kille Shivneri 2026</title>
+    
+    <!-- External Resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb; 
+            --primary-dark: #1e40af;
+            --secondary: #0ea5e9;
+            --accent: #f97316;
+            --bg-main: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', 'Mukta', sans-serif;
+            background: linear-gradient(-45deg, #f0f9ff, #ffffff, #e0f2fe, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- HEADER SYSTEM --- */
+        .ribbon-top {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+        }
+        .social-icons { 
+            display: flex; 
+            gap: 15px; 
+            position: absolute; 
+            left: 5%; 
+        }
+        .social-icons a { 
+            color: var(--primary); font-size: 1.4rem; 
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        .social-icons a:hover { transform: scale(1.3) rotate(10deg); color: var(--accent); }
+        .logo-text { font-size: 2.2rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+
+        .sticky-nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--primary);
+            padding: 12px 5%;
+            display: flex; gap: 20px;
+            overflow-x: auto; white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .sticky-nav::-webkit-scrollbar { display: none; }
+        .sticky-nav a {
+            color: white; text-decoration: none; font-weight: 600;
+            font-size: 0.95rem; padding: 6px 15px; border-radius: 20px;
+            transition: 0.3s;
+        }
+        .sticky-nav a:hover { background: rgba(255,255,255,0.2); }
+
+        .live-ticker {
+            background: #fff1f2; padding: 10px 5%;
+            display: flex; align-items: center; border-bottom: 1px solid #fecdd3;
+        }
+        .live-dot {
+            background: #ef4444; color: white; padding: 2px 10px;
+            border-radius: 4px; font-weight: 800; font-size: 0.8rem;
+            margin-right: 15px; animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0.4; } }
+
+        /* --- LAYOUT COMPONENTS --- */
+        .section-container { padding: 60px 5%; opacity: 0; transform: translateY(40px); transition: 1s all ease-out; }
+        .section-container.visible { opacity: 1; transform: translateY(0); }
+        
+        .divider { border: none; height: 1px; background: linear-gradient(90deg, transparent, #cbd5e1, transparent); margin: 40px 0; }
+
+        .topic-header { 
+            font-size: 2.5rem; margin-bottom: 40px; 
+            border-left: 10px solid var(--primary); 
+            padding-left: 25px; color: var(--primary); 
+            font-weight: 800; text-transform: uppercase;
+        }
+
+        /* --- CARD SYSTEM --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        
+        .card { 
+            background: var(--white); border-radius: 24px; overflow: hidden; 
+            box-shadow: var(--card-shadow); transition: 0.4s;
+            border: 1px solid rgba(0,0,0,0.03);
+            height: 100%;
+        }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
+        .card img { width: 100%; height: 240px; object-fit: cover; }
+        .card-content { padding: 25px; }
+        .card-content h3 { margin-bottom: 15px; color: var(--primary); font-size: 1.4rem; }
+        .card-content p { color: var(--text-muted); line-height: 1.6; }
+
+        /* --- REELS (BLACK BG) --- */
+        .reels-wrapper {
+            display: flex; gap: 15px; overflow-x: auto; padding: 10px 0;
+            scrollbar-width: none;
+        }
+        .reels-wrapper::-webkit-scrollbar { display: none; }
+        .reel-box {
+            min-width: 200px; aspect-ratio: 9 / 16;
+            background: #000000; border-radius: 15px;
+            position: relative; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid #333;
+        }
+        .reel-play { font-size: 3.5rem; color: rgba(255,255,255,0.2); }
+        .reel-info {
+            position: absolute; bottom: 15px; left: 15px; right: 15px;
+            color: white; font-size: 0.9rem; font-weight: 500;
+        }
+
+        /* --- YT VIDEOS (BLACK FLAMY BG) --- */
+        .yt-section {
+            background: radial-gradient(circle at center, #222 0%, #000 100%);
+            padding: 60px 5%; border-radius: 40px; margin-top: 30px;
+        }
+        .yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .yt-card { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .yt-thumb-placeholder {
+            width: 100%; aspect-ratio: 16 / 9; background: #111;
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px; border: 1px dashed #444;
+        }
+        .yt-title { color: #fff; font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
+        .yt-meta { color: #ff4d4d; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px; display: block; }
+
+        /* --- HOROSCOPE GRID --- */
+        .horo-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+        }
+        .horo-card {
+            background: var(--white); padding: 20px; text-align: center;
+            border-radius: 20px; border-bottom: 4px solid var(--accent);
+            transition: 0.3s;
+        }
+        .horo-card:hover { background: var(--accent); color: white; transform: scale(1.05); }
+        .horo-card i { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+        /* --- WEATHER WIDGET --- */
+        .weather-wrap {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 40px; border-radius: 30px;
+            display: flex; justify-content: space-around; align-items: center;
+            text-align: center;
+        }
+        .weather-temp { font-size: 4rem; font-weight: 800; }
+
+        /* --- CLOUD NEWS --- */
+        .cloud-wrap { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .cloud-node { 
+            background: var(--glass); backdrop-filter: blur(10px); 
+            padding: 12px 25px; border-radius: 50px; 
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            font-weight: 600; cursor: pointer; transition: 0.3s;
+            animation: float 4s ease-in-out infinite;
+        }
+        .cloud-node:hover { background: var(--primary); color: white; transform: scale(1.1); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        @media (max-width: 1024px) {
+            .horo-grid { grid-template-columns: repeat(3, 1fr); }
+            .grid-4 { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 850px) {
+            .ribbon-top { padding-top: 50px; }
+            .social-icons { top: 10px; left: 50%; transform: translateX(-50%); }
+            .logo-text { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="ribbon-top">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="logo-text">साप्ताहिक किल्ले शिवनेरी</div>
+    </header>
+
+    <nav class="sticky-nav">
+        <a href="#thalak">ठळक बातम्या</a>
+        <a href="#politics">राजकारण</a>
+        <a href="#ipl">IPL 2026</a>
+        <a href="#crime">गुन्हेगारी</a>
+        <a href="#bolly">मनोरंजन/बॉलीवूड</a>
+        <a href="#weather">हवामान</a>
+        <a href="#reels-section">शॉर्ट्स/रील्स</a>
+        <a href="#video-section">व्हिडिओ</a>
+    </nav>
+
+    <div class="live-ticker">
+        <span class="live-dot">● LIVE</span>
+        <marquee scrollamount="8"><b>ताज्या घडामोडी: </b>रोहित शर्माचा वाढदिवस, भारताचे महान खेळाडू | मोठी बातमी बच्चू कडू शिवसेनेत प्रवेश करणार | सोन्याच्या भावात काहीच बदल नाही, April महिन्यात सोन स्थिर | मुंबई इंडियन्स लागोपाठ ५ सामने वानखेडे, त्याच्या होम ग्राउंड वरती जिंखण्यात अपयश </marquee>
+    </div>
+
+    <!-- 1. THALAK BATMYA -->
+    <section id="thalak" class="section-container visible">
+        <h2 class="topic-header">आजच्या ठळक बातम्या</h2>
+        <div class="grid-3">
+            <div class="card">
+                <img src="c:/images/2.jpg" alt="Raj Thackeray">
+                <div class="card-content">
+                    <h3>राज ठाकऱ्यांचे पुण्यात भाषण : </h3>
+                    <p>'महाराष्ट्रात मराठी बोलणार नाही, हे सांगायची हिंमत कशी होते?'; पुण्यातील भाषणात भाशेवर्ती गर्व!</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="c:/images/1.jpg" alt="GT vs RCB">
+                <div class="card-content">
+                    <h3>GT vs RCB live:</h3>
+                    <p>रजत च्या विकेट वर विराट कोहली ची रागग्रस्त प्रतिक्रिया, पंचांच्या निर्णय वर नाखुश</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="c:/images/3.jpg" alt="HSC Result">
+                <div class="card-content">
+                    <h3>12th HSC result date declaration</h3>
+                    <p>HSC Result: मोठी बातमी! महाराष्ट्र बोर्डाच्या १२वी निकालाची तारीख जाहीर, कधी आणि कसा पाहता येणार? जाणून घ्या संपूर्ण प्रक्रिया</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. IPL 2026 -->
+    <section id="ipl" class="section-container">
+        <h2 class="topic-header">IPL 2026: मैदानावरील रणसंग्राम</h2>
+        <div class="grid-4">
+            <div class="card">
+                <img src="c:/images/4.jpg">
+                <div class="card-content">
+                    <h3>GT चा विजय</h3>
+                    <p>गुजरात आणि बंगलोर च्या सामन्यात गुजरात चा विजय, Home Ground वरती RCB ला ४ विकेट ने व २५ चेंडू सोडून जींखन्यात यश</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="c:/images/5.jpg">
+                <div class="card-content">
+                    <h3>GT विरुद्ध RCB गिल ची फलंदाजी</h3>
+                    <p>काल च्या सामन्यात शुभमन गिल ची उत्कुर्षट फलंदाजी, १८ चेंडू ४३ धावा २३८ च्या Strike Rate ने आक्रमक अंदाजाड फलंदाजी केली!</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="c:/images/5.jpg">
+                <div class="card-content">
+                    <h3>Purple Cap च्या रेस मध्ये Bhuvi</h3>
+                    <p>गुजरात विरुद्ध सामन्यात घेतल्या ३ विकेट ७च्या economy ने</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=400">
+                <div class="card-content">
+                    <h3>युवा खेळाडूंचा जलवा</h3>
+                    <p>या वर्षीच्या आयपीएलमध्ये अनेक नवीन भारतीय खेळाडू चमकत आहेत.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CRIME SECTION -->
+    <section id="crime" class="section-container" style="background: #fff1f2; border-radius: 50px;">
+        <h2 class="topic-header" style="border-color: #ef4444; color: #ef4444;">गुन्हेगारी (Crime Watch)</h2>
+        <div class="grid-3">
+            <div class="card"><div class="card-content"><h3 style="color: #ef4444;">मोठी कारवाई: ड्रग्ज जप्त</h3><p>पुणे पोलिसांनी ५० कोटींचे ड्रग्ज जप्त केले.</p></div></div>
+            <div class="card"><div class="card-content"><h3>सायबर क्राईम सतर्कता</h3><p>नवीन प्रकारचा बँक स्कॅम समोर आला आहे.</p></div></div>
+            <div class="card"><div class="card-content"><h3>जुन्नर परिसरात चोरी</h3><p>सतर्क नागरिकांनी चोरीचा प्रयत्न हाणून पाडला.</p></div></div>
+        </div>
+    </section>
+
+    <!-- 4. BOLLYWOOD -->
+    <section id="bolly" class="section-container">
+        <h2 class="topic-header">मनोरंजन: बॉलीवूड धमाका</h2>
+        <div class="grid-3">
+            <div class="card"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600"><div class="card-content"><h3>'स्वराज्य' चित्रपट</h3><p>ऐतिहासिक चित्रपटाने मोडले सर्व रेकॉर्ड्स.</p></div></div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=600"><div class="card-content"><h3>शाहरुख खानचा लूक</h3><p>किंग खानचा नवा लूक सोशल मीडियावर व्हायरल.</p></div></div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1598899303450-230ffdf9a6ba?w=600"><div class="card-content"><h3>OTT TOP 5 सिरीज</h3><p>या आठवड्यात पाहण्यासारख्या वेब सिरीज.</p></div></div>
+        </div>
+    </section>
+
+    <!-- 5. WEATHER -->
+    <section id="weather" class="section-container">
+        <h2 class="topic-header">हवामान अंदाज (Weather)</h2>
+        <div class="weather-wrap">
+            <div><i class="fas fa-sun fa-4x"></i><h3>आज</h3><div class="weather-temp">३८°C</div><p>उष्णतेची लाट</p></div>
+            <div><i class="fas fa-cloud-showers-heavy fa-4x"></i><h3>उद्या</h3><div class="weather-temp">३२°C</div><p>मेघगर्जनेसह पाऊस</p></div>
+            <div class="card" style="color: var(--text-dark); max-width: 300px;"><div class="card-content"><h4>शेतकरी विशेष</h4><p>पावसापूर्वी पिकांची अशी घ्या काळजी.</p></div></div>
+        </div>
+    </section>
+
+    <!-- 6. HOROSCOPE -->
+    <section id="horo" class="section-container">
+        <h2 class="topic-header">आजचे राशीभविष्य</h2>
+        <div class="horo-grid">
+            <div class="horo-card"><i class="fas fa-aries"></i><h4>मेष</h4><p>धनलाभ होईल.</p></div>
+            <div class="horo-card"><i class="fas fa-taurus"></i><h4>वृषभ</h4><p>आरोग्य सुधारेल.</p></div>
+            <div class="horo-card"><i class="fas fa-gemini"></i><h4>मिथुन</h4><p>यश मिळेल.</p></div>
+            <div class="horo-card"><i class="fas fa-cancer"></i><h4>कर्क</h4><p>प्रवासाचे योग.</p></div>
+            <div class="horo-card"><i class="fas fa-leo"></i><h4>सिंह</h4><p>मान वाढेल.</p></div>
+            <div class="horo-card"><i class="fas fa-virgo"></i><h4>कन्या</h4><p>खर्च टाळा.</p></div>
+        </div>
+    </section>
+
+    <!-- 7. REELS SECTION -->
+    <section id="reels-section" class="section-container">
+        <h2 class="topic-header">शिवनेरी शॉर्ट्स (Reels)</h2>
+        <div class="reels-wrapper">
+            <div class="reel-box">
+                <i class="fas fa-play reel-play"></i>
+                <div class="reel-info">पुणे मेट्रो अपडेट</div>
+            </div>
+            <div class="reel-box">
+                <i class="fas fa-play reel-play"></i>
+                <div class="reel-info">राज ठाकरे रोखठोक</div>
+            </div>
+            <div class="reel-box">
+                <i class="fas fa-play reel-play"></i>
+                <div class="reel-info">GT vs RCB हायलाईट्स</div>
+            </div>
+            <div class="reel-box">
+                <i class="fas fa-play reel-play"></i>
+                <div class="reel-info">निसर्गरम्य शिवनेरी</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. VIDEO SECTION -->
+    <section id="video-section" class="yt-section section-container">
+        <div style="padding: 0 2%;">
+            <h2 class="topic-header" style="color: #fff; border-color: #ff4d4d;">विशेष व्हिडिओ बातम्या</h2>
+            <div class="yt-grid">
+                <div class="yt-card">
+                    <div class="yt-thumb-placeholder"><i class="fab fa-youtube fa-4x" style="color: #ff0000;"></i></div>
+                    <span class="yt-meta">विशेष रिपोर्ट | १० मि.</span>
+                    <h4 class="yt-title">बच्चू कडूंचा शिवसेनेत प्रवेश; राजकीय वर्तुळात मोठी खळबळ.</h4>
+                </div>
+                <div class="yt-card">
+                    <div class="yt-thumb-placeholder"><i class="fab fa-youtube fa-4x" style="color: #ff0000;"></i></div>
+                    <span class="yt-meta">क्रिकेट चर्चा | १५ मि.</span>
+                    <h4 class="yt-title">विराट कोहलीच्या पंचांवरील रागाचे नेमके कारण काय? पहा सविस्तर.</h4>
+                </div>
+                <div class="yt-card">
+                    <div class="yt-thumb-placeholder"><i class="fab fa-youtube fa-4x" style="color: #ff0000;"></i></div>
+                    <span class="yt-meta">लाईफस्टाईल | ८ मि.</span>
+                    <h4 class="yt-title">उष्णतेच्या लाटेत आरोग्याची काळजी कशी घ्यावी? तज्ज्ञांचा सल्ला.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CLOUD NEWS -->
+    <section class="section-container">
+        <h2 class="topic-header" style="text-align: center; border: none;">☁️ थोडक्यात बातम्या</h2>
+        <div class="cloud-wrap">
+            <div class="cloud-node">खासगी शाळा शुल्क परतावा समिती स्थापन</div>
+            <div class="cloud-node">सोलापूर पोलीस दलातील १५ अधिकाऱ्यांचा सन्मान</div>
+            <div class="cloud-node">आरटीई प्रवेशासाठी ८ मे पर्यंत मुदतवाढ</div>
+            <div class="cloud-node">राज ठाकरे यांचे पुण्यातील रोखठोक भाषण</div>
+            <div class="cloud-node">कलिंगड खाल्ल्याने एकाच कुटुंबातील चौघांचा मृत्यू</div>
+        </div>
+    </section>
+
+    <footer style="background: var(--primary); color: white; padding: 60px 5%; text-align: center;">
+        <h2 style="margin-bottom: 20px;">साप्ताहिक किल्ले शिवनेरी</h2>
+        <p>&copy; २०२६ साप्ताहिक किल्ले शिवनेरी | Developed for Gen-Z Maharashtra</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.section-container').forEach(sec => observer.observe(sec));
+    </script>
+</body>
+</html>
